@@ -1,0 +1,7 @@
+# Force les fins de ligne LF (Unix) pour les fichiers exécutés sous Linux.
+# Sans cela, un script édité sous Windows (CRLF) échoue avec l'erreur
+# "\r: command not found" une fois copié dans une VM ou un conteneur.
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
