@@ -1,0 +1,3 @@
+# Dépendances de l'étape 2 (simulation d'ordonnancement)
+# Installation : pip install -r requirements.txt
+matplotlib>=3.5
