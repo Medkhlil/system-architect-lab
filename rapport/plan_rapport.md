@@ -33,11 +33,20 @@
 - Initialisation automatique de la base "etudiants" et démonstration CRUD.
 - Preuve de persistance : `docker compose down` puis `up` → les données restent.
 
-## 5. Bilan et matrice de contribution (≈ 1 page)
+## 5. Protocoles de tests (≈ 1 page) — EXIGÉ EXPLICITEMENT PAR LE SUJET
+Pour chaque étape, décrire : QUOI on teste, COMMENT, et le RÉSULTAT obtenu.
+- Étape 1 : test nominal (création d'un compte), test d'erreur (nom invalide
+  rejeté par la regex → preuve de robustesse), test des permissions (ls -ld).
+- Étape 2 : vérification manuelle du Gantt SRTF (les processus courts P2/P5
+  ont 0 attente), cohérence somme des bursts = fin du dernier processus (28).
+- Étape 3 : healthcheck "healthy", HTTP 200 sur :8080, SELECT après init,
+  test de persistance (down/up → les données survivent au conteneur).
+
+## 6. Bilan et matrice de contribution (≈ 1 page)
 - Ce que chaque membre a appris.
 - Matrice de contribution (reprise du README, éventuellement détaillée).
 
-## 6. Conclusion (≈ 0,5 page)
+## 7. Conclusion (≈ 0,5 page)
 - Synthèse : le lien entre les trois étapes (du système isolé au système distribué).
 - Ouvertures possibles (ex : Ansible pour l'étape 1, MLFQ pour l'étape 2,
   Kubernetes pour l'étape 3).
