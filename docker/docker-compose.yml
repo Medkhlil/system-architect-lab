@@ -1,0 +1,84 @@
+# =============================================================================
+# docker-compose.yml — Architecture distribuée du projet
+#
+# Projet  : System Architect Lab (Introduction aux Systèmes d'Exploitation)
+# Étape 3 : Infrastructure et conteneurisation
+#
+# Deux services sur un réseau privé commun (créé automatiquement par compose) :
+#   - mysql : base de données "etudiants", initialisée par sql/init.sql
+#   - web   : serveur HTTP Apache servant le contenu du dossier www/
+#
+# Commandes utiles :
+#   docker compose up -d      → démarre toute l'architecture
+#   docker compose ps         → état des services (attendre "healthy")
+#   docker compose logs mysql → journaux (on y voit init.sql s'exécuter)
+#   docker compose down       → arrêt SANS perte de données (volume conservé)
+#   docker compose down -v    → arrêt + suppression du volume (remise à zéro)
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # SERVICE 1 : Base de données MySQL
+  # ---------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0                # image officielle, version figée (reproductibilité)
+    container_name: lab_mysql
+
+    # Ces variables sont lues par l'image au PREMIER démarrage :
+    # elle crée la base, l'utilisateur applicatif et son mot de passe.
+    # (Dans un vrai projet, on utiliserait des secrets, pas des valeurs en clair.)
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: etudiants          # la base est créée automatiquement
+      MYSQL_USER: etudiant               # utilisateur applicatif (non-root)
+      MYSQL_PASSWORD: etudiant_secret
+
+    volumes:
+      # PERSISTANCE : volume nommé monté sur le répertoire de données MySQL.
+      # Le conteneur peut être détruit et recréé, les données survivent.
+      - donnees_mysql:/var/lib/mysql
+
+      # INITIALISATION : tout script .sql placé dans ce répertoire spécial
+      # est exécuté automatiquement au premier démarrage (volume vide).
+      # ":ro" = lecture seule : le conteneur ne peut pas modifier nos sources.
+      - ./sql:/docker-entrypoint-initdb.d:ro
+
+    ports:
+      - "3306:3306"   # accès depuis la machine hôte (ex: MySQL Workbench)
+
+    # HEALTHCHECK : "mysqladmin ping" ne répond que lorsque le serveur est
+    # réellement prêt à accepter des connexions (le processus peut être
+    # démarré mais la base encore en cours d'initialisation).
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_secret"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---------------------------------------------------------------------------
+  # SERVICE 2 : Serveur HTTP Apache
+  # ---------------------------------------------------------------------------
+  web:
+    image: httpd:2.4                # image officielle Apache HTTP Server
+    container_name: lab_web
+
+    ports:
+      - "8080:80"     # http://localhost:8080 sur la machine hôte
+
+    volumes:
+      # Le dossier www/ du dépôt devient la racine des documents Apache.
+      - ./www:/usr/local/apache2/htdocs:ro
+
+    # ORCHESTRATION : Apache ne démarre qu'une fois MySQL "healthy".
+    # "depends_on" seul garantirait juste l'ordre de LANCEMENT, pas que la
+    # base soit PRÊTE — d'où la condition liée au healthcheck ci-dessus.
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+# -----------------------------------------------------------------------------
+# VOLUMES NOMMÉS — gérés par Docker (stockés hors du conteneur)
+# -----------------------------------------------------------------------------
+volumes:
+  donnees_mysql:
