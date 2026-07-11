@@ -1,0 +1,10 @@
+{
+    // Extensions recommandées pour ce projet : VS Code les propose
+    // automatiquement à toute personne qui ouvre le dossier.
+    "recommendations": [
+        "ms-python.python",                 // support Python (étape 2)
+        "ms-azuretools.vscode-docker",      // gestion des conteneurs (étape 3)
+        "timonwong.shellcheck",             // analyse statique du script Bash (étape 1)
+        "ms-vscode-remote.remote-wsl"       // tester le script Bash dans WSL depuis VS Code
+    ]
+}

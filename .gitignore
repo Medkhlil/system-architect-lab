@@ -11,7 +11,10 @@ python/*.png
 docker/data/
 
 # --- Éditeurs / OS ---
-.vscode/
+# On ignore les réglages personnels de VS Code, SAUF les recommandations
+# d'extensions qui sont partagées avec toute l'équipe.
+.vscode/*
+!.vscode/extensions.json
 .idea/
 *.swp
 .DS_Store
