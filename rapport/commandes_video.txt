@@ -1,0 +1,28 @@
+COMMANDES A COPIER-COLLER PENDANT LA VIDEO (dans l'ordre)
+===========================================================
+
+[0] Avant d'enregistrer (deja fait, ne pas refilmer) :
+cd C:\Users\hi7\Desktop\github\system-architect-lab\docker
+
+[1] Deploiement (parler pendant les ~20 secondes d'attente) :
+docker compose up -d
+
+[2] Etat des services (montrer "healthy") :
+docker compose ps
+
+[3] Dans le NAVIGATEUR, taper dans la barre d'adresse :
+localhost:8080
+
+[4] Retour au terminal - la base initialisee automatiquement :
+docker compose exec mysql mysql -u etudiant -petudiant_secret etudiants -e "SELECT * FROM etudiants;"
+
+[5] PREUVE DE PERSISTANCE - les 3 commandes SANS COUPER :
+docker compose down
+docker compose up -d
+docker compose exec mysql mysql -u etudiant -petudiant_secret etudiants -e "SELECT * FROM etudiants;"
+
+[6] Conclusion :
+docker compose ps
+
+Enregistrement : Win+Alt+R pour demarrer ET arreter.
+La video se trouve ensuite dans : Videos\Captures

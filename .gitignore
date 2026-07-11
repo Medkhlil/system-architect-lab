@@ -10,6 +10,9 @@ python/*.png
 # --- Docker : données locales éventuelles ---
 docker/data/
 
+# --- Vidéos de démonstration (trop volumineuses pour Git) ---
+*.mp4
+
 # --- Éditeurs / OS ---
 # On ignore les réglages personnels de VS Code, SAUF les recommandations
 # d'extensions qui sont partagées avec toute l'équipe.
